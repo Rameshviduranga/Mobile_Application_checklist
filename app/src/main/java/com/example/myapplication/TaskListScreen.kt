@@ -1,6 +1,6 @@
 package com.example.myapplication
 
-// --- Imports ---
+
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -23,12 +23,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 
-// --- Color Palette ---
+
 private val gradientBackground = Brush.verticalGradient(
     colors = listOf(
-        Color(0xFFE3F2FD), // Soft sky background
-        Color(0xFF90CAF9), // Light blue mid-tone
-        Color(0xFF42A5F5)  // Bright professional blue
+        Color(0xFFE3F2FD),
+        Color(0xFF90CAF9),
+        Color(0xFF42A5F5)
     )
 )
 private val topBarGradient = Brush.horizontalGradient(
@@ -43,7 +43,7 @@ private val cardBackground = Color.White.copy(alpha = 0.25f)
 fun TaskListScreen(navController: NavController, tasks: List<String>) {
     Scaffold(
         topBar = {
-            // Elegant top bar with shadow and gradient
+
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -102,7 +102,7 @@ fun TaskListScreen(navController: NavController, tasks: List<String>) {
                     )
                 }
             } else {
-                // Task List
+
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp)

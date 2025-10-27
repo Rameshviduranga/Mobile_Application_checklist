@@ -17,7 +17,7 @@ fun CreateTaskScreen(
     navController: NavController,
     onAddTask: (String) -> Unit
 ) {
-    // This state will hold the text that the user enters into the TextField. [1, 7]
+
     var text by remember { mutableStateOf("") }
 
     Scaffold(
@@ -27,7 +27,7 @@ fun CreateTaskScreen(
                 // The navigation icon is the back arrow.
                 navigationIcon = {
                     IconButton(onClick = {
-                        // When clicked, navigate back to the previous screen. [5, 8]
+
                         navController.popBackStack()
                     }) {
                         Icon(
@@ -42,7 +42,7 @@ fun CreateTaskScreen(
         Column(
             modifier = Modifier
                 .padding(innerPadding)
-                .padding(16.dp) // Add some padding around the content.
+                .padding(16.dp)
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -53,13 +53,12 @@ fun CreateTaskScreen(
                 label = { Text("Task Description") },
                 modifier = Modifier.fillMaxWidth()
             )
-            Spacer(modifier = Modifier.height(16.dp)) // Adds space between the text field and button.
+            Spacer(modifier = Modifier.height(16.dp))
             Button(
                 onClick = {
-                    // Only add the task if the text is not blank.
                     if (text.isNotBlank()) {
                         onAddTask(text)
-                        // Automatically navigate back after saving.
+
                         navController.popBackStack()
                     }
                 },
